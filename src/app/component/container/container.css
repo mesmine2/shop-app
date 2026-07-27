@@ -1,0 +1,5 @@
+.container {
+  min-height: calc(100vh - 160px);
+  padding: 10px;
+  background-color: #f9fafb;
+}

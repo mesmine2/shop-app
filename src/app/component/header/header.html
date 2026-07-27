@@ -1,0 +1,19 @@
+<header>
+    <div class="logo">
+        <a href="#">Shop</a>
+    </div>
+    <button class="burger" (click)="toggleMenu()">☰</button>
+    @if(isOuvert || !ismobile){
+        <nav class="navbar">
+            @for(link of links; track link.id){
+                <a [href]="'#' + link.id" [class.active]="activeLink === link.id" (click)="setActive(link.id)">
+                    {{ link.label }}
+                </a>
+            }
+        </nav>
+    }
+    @if (isOuvert) {
+        <div class="overlay" (click)="toggleMenu()"></div>
+    }
+    
+</header>

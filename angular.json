@@ -21,7 +21,8 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "src/assets",
+                "output": "assets"
               }
             ],
             "styles": [
@@ -59,7 +60,8 @@
               "buildTarget": "shop-app:build:production"
             },
             "development": {
-              "buildTarget": "shop-app:build:development"
+              "buildTarget": "shop-app:build:development",
+              "allowedHosts": ["shop.test"]
             }
           },
           "defaultConfiguration": "development"
