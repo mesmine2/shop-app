@@ -1,7 +1,11 @@
 export interface Product{
     id:number;
-    price:number;
+    soldPrice:number;
     name:string;
-    image:string;
-     oldPrice?: number;
+    description:string;
+    imageUrl:string;
+    regularPrice: number;
+    createAt:Date;
+    updateAt?:Date;
+    categories:string[];
 }

@@ -1,5 +1,19 @@
 <div class="product-list">
-  @for (product of products; track product.id) {
-    <app-product-item></app-product-item>
+  @for (product of products(); track product.id) {
+    <div class="product-card">
+      <img [src]="product.imageUrl" [alt]="product.name" />
+      <h3>{{ product.name | uppercase }}</h3>
+      <p>{{ product.description }}</p>
+      <p class="categories">Catégories : {{ product.categories | json }}</p>
+      <p class="price">
+        <span class="sold">{{ product.soldPrice | currency: 'XAF' : 'symbol' }}</span>
+        <span class="regular">{{ product.regularPrice | currency: 'XAF' : 'symbol' }}</span>
+      </p>
+      <p class="date">Ajouté le {{ product.createAt | date: 'dd/MM/yyyy' }}</p>
+      <p class="format-test">
+        Montant formater: {{formatPrice(product.soldPrice)}}
+      </p>
+    </div>
   }
+  
 </div>
