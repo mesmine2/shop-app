@@ -1,0 +1,25 @@
+<div class="modal-product-view-overlay" (click)="onCloseClick()"></div>
+<div class="modal-product-view-container" >
+  <div class="modal-product-view-image">
+    <img [src]="product()?.imageUrl" [alt]="product()?.name" />
+  </div>
+  <div class="modal-product-view-details">
+    <h2>Nom du produit: {{ product()?.name }}</h2>
+    <p class="label">Description: {{ product()?.description }}</p>
+
+    <div class="price-row">
+      <h4>Prix: {{ product()?.soldPrice }} FCFA</h4>
+      <h4 class="regular">{{ product()?.regularPrice }} FCFA</h4>
+    </div>
+
+    <p class="created-date">Créé le {{ product()?.createAt | date: 'dd/MM/yyyy' }}</p>
+  </div>
+
+  <button class="btn btn-favorite" (click)="onAddToFavorites()" 
+    [class.active]="isAlreadyFavorite()"
+    [disabled]="isAlreadyFavorite()"
+  >{{isAlreadyFavorite() ? '✓ Déjà en favoris' : '❤ Ajouter aux favoris'}}</button>
+
+  <button class="btn btn-close" (click)="onCloseClick()">✕</button>
+
+</div>

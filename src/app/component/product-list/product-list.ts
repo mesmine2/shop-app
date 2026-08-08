@@ -1,17 +1,18 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, output } from '@angular/core';
 import { ProductItem } from '../product-item/product-item';
 import { Product } from '../../models/product.model';
-import { CurrencyPipe, DatePipe, JsonPipe, UpperCasePipe } from '@angular/common';
+import { ModalProductView } from '../modal-product-view/modal-product-view';
+import { JsonPipe } from '@angular/common';
 @Component({
   selector: 'app-product-list',
-  imports: [ProductItem, CurrencyPipe, UpperCasePipe, DatePipe, JsonPipe],
+  imports: [ProductItem, ModalProductView, JsonPipe],
   templateUrl: './product-list.html',
   styleUrl: './product-list.css',
 })
 export class ProductList {
-   formatPrice(price: number): string {
-    return price + ' FCFA';
-  }
+  // formatPrice(price: number): string {
+  //   return price + ' FCFA';
+  // }
   products = signal<Product[]>([
     {
       id: 1,
@@ -88,12 +89,41 @@ export class ProductList {
       id: 8,
       name: 'Sacs traditionnel',
       soldPrice: 9500,
-      description:
-        'Rendre votre style unique et Authentique. Originalité à petit prix.',
+      description: 'Rendre votre style unique et Authentique. Originalité à petit prix.',
       imageUrl: '/assets/images/products/product-8.jpg',
       regularPrice: 11000,
       createAt: new Date('2026-07-27'),
       categories: ['Sacs'],
     },
   ]);
+
+  // État du modal
+  isDisplayModal = signal(false);
+  modalProduct = signal<Product | undefined>(undefined);
+  // Méthode appelée quand un produit est cliqué
+  onDisplayProductViewModal(product: Product) {
+    this.modalProduct.set(product);
+    this.isDisplayModal.set(true);
+  }
+  // Méthode appelée quand le modal demande à être fermé
+  onCloseModal() {
+    this.isDisplayModal.set(false);
+    this.modalProduct.set(undefined);
+  }
+  // NOUVEAU output : retransmet vers App
+  favoriteAdded = output<Product>();
+  // Méthode appelée quand le modal ajoute aux favoris
+  onFavoriteAdded(product: Product) {
+    console.log('Favori ajouté :', product.name);
+    const dejaPresent = this.favorites().some((fav) => fav.id === product.id);
+
+    if (dejaPresent) {
+      return; // on ne fait rien, il y est déjà
+    }
+    this.favorites.update((list) => [...list, product]);
+    this.favoriteAdded.emit(product);
+  }
+
+  //Tableau contenant les elts mis en favoris
+  favorites = signal<Product[]>([]);
 }

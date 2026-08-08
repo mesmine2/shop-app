@@ -1,19 +1,23 @@
 <div class="product-list">
   @for (product of products(); track product.id) {
-    <div class="product-card">
-      <img [src]="product.imageUrl" [alt]="product.name" />
-      <h3>{{ product.name | uppercase }}</h3>
-      <p>{{ product.description }}</p>
-      <p class="categories">Catégories : {{ product.categories | json }}</p>
-      <p class="price">
-        <span class="sold">{{ product.soldPrice | currency: 'XAF' : 'symbol' }}</span>
-        <span class="regular">{{ product.regularPrice | currency: 'XAF' : 'symbol' }}</span>
-      </p>
-      <p class="date">Ajouté le {{ product.createAt | date: 'dd/MM/yyyy' }}</p>
-      <p class="format-test">
-        Montant formater: {{formatPrice(product.soldPrice)}}
-      </p>
-    </div>
+    <app-product-item
+      [product]="product" 
+      (displayProductViewModal)="onDisplayProductViewModal($event)"
+    />
+  } <!--product entre crochet est le tiroir de l'enfant ou le parent vient deposer les donnees-->
+</div>
+@if (isDisplayModal() && modalProduct()) {
+  <app-modal-product-view 
+   [product]="modalProduct()" 
+   (close)="onCloseModal()" 
+   (favoriteAdded)="onFavoriteAdded($event)" 
+    [favorites]="favorites()"
+  />
+}
+<!-- NOUVEAU : la liste des favoris en bas -->
+<div class="favorites-list"><hr>
+  <h3>Mes favoris ({{ favorites().length }})</h3>
+  @for (fav of favorites(); track fav.id) {
+    <p>{{ fav.name }} — {{ fav.soldPrice }} FCFA</p>
   }
-  
 </div>

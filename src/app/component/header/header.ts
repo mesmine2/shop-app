@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'app-header',
@@ -26,4 +26,6 @@ export class Header {
     { label: 'Blog', id: 'Blog'},
     { label: 'Contact', id: 'Contact'},
   ]; //liste des liens
+
+  favoritesCount= input(0);
 }
